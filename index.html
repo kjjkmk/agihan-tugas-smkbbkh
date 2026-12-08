@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agihan Tugas dan Pemberat Jawatan Guru | SMKBBKH</title>
+<style>
+:root{
+  --bg:#0a1424; --panel:#112240; --panel2:#172b4d; --field:#0b1a30; --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.18);
+  --text:#e8eef8; --muted:#93a4bf; --gold:#f5c542; --on-gold:#1b1400;
+  --cp:#a78bfa; --ck:#22d3ee; --ch:#fb7185; --cko:#4ade80;
+  --danger:#f87171; --warn:#fbbf24; --ok:#34d399; --accent:#60a5fa;
+  --radius:12px; --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+[data-theme="light"]{
+  --bg:#f3f5fa; --panel:#ffffff; --panel2:#eef2f8; --field:#ffffff; --line:rgba(10,25,47,.10); --line2:rgba(10,25,47,.22);
+  --text:#0a192f; --muted:#5a6a82; --gold:#b7860b; --on-gold:#ffffff;
+  --cp:#7c3aed; --ck:#0891b2; --ch:#e11d48; --cko:#16a34a;
+  --danger:#dc2626; --warn:#b45309; --ok:#047857; --accent:#2563eb;
+  --shadow:0 10px 30px rgba(10,25,47,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--panel);border-bottom:2px solid var(--gold);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:44px;height:44px;border-radius:10px;background:var(--gold);color:var(--on-gold);display:grid;place-items:center;font-weight:800;font-size:.72rem;line-height:1.05;text-align:center;flex:none}
+.brand h1{margin:0;font-size:1.12rem;font-weight:700;letter-spacing:.2px}
+.brand p{margin:0;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.6px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.clock{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.85rem;padding:0 6px}
+.save-state{font-size:.78rem;color:var(--ok);padding:4px 10px;border:1px solid var(--line);border-radius:999px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--panel2);padding:8px 14px;border-radius:8px;font-weight:600;font-size:.88rem;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--gold)}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,tr:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.gold{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.btn.gold:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+.btn.danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+.btn.danger:hover{background:var(--danger);color:#fff}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btn.icon{padding:6px 9px}
+.ibtn{border:1px solid var(--line2);background:transparent;border-radius:6px;width:30px;height:30px;display:inline-grid;place-items:center;font-size:.85rem}
+.ibtn:hover{border-color:var(--accent)}
+.ibtn.del:hover{border-color:var(--danger);background:var(--danger);color:#fff}
+
+/* Layout */
+.wrap{max-width:1280px;width:100%;margin:0 auto;padding:22px 24px;flex:1;display:flex;flex-direction:column;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.panel h2{margin:0 0 4px;font-size:1rem;font-weight:700}
+.panel .sub{margin:0 0 14px;color:var(--muted);font-size:.82rem}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;min-width:0}
+.kpi .l{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.5px}
+.kpi .v{font-size:1.7rem;font-weight:800;line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .n{font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi.hl .v{color:var(--gold)}
+
+/* Bidang summary */
+.brow{display:grid;grid-template-columns:120px 1fr 170px;gap:12px;align-items:center;padding:8px 6px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.brow:hover{background:var(--panel2)}
+.brow.on{border-color:var(--line2);background:var(--panel2)}
+.brow .name{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem}
+.dot{width:10px;height:10px;border-radius:3px;flex:none}
+.track{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden}
+.track > span{display:block;height:100%;border-radius:6px}
+.brow .meta{text-align:right;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.brow .meta b{color:var(--text);font-size:.92rem}
+
+/* Status panel */
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sbox{border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;background:transparent;text-align:left}
+.sbox:hover,.sbox.on{border-color:var(--line2);background:var(--panel2)}
+.sbox .c{font-size:1.6rem;font-weight:800;line-height:1.1}
+.sbox .t{font-size:.8rem;color:var(--muted)}
+.range{margin-top:12px;font-size:.8rem;color:var(--muted)}
+
+/* Toolbar */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line2);background:transparent;padding:6px 12px;border-radius:999px;font-size:.84rem;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search{position:relative}
+.search input{width:260px;padding:8px 12px 8px 32px}
+.search input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2393a4bf' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:10px center}
+input[type=text],input[type=number],input[type=password],select,textarea{background:var(--field);border:1px solid var(--line2);border-radius:8px;padding:8px 10px;font-size:.9rem;width:100%}
+select{width:auto;cursor:pointer}
+.kbd{font-size:.72rem;color:var(--muted);border:1px solid var(--line2);border-radius:4px;padding:0 5px;margin-left:4px}
+
+/* Table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{background:var(--panel2);font-size:.74rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700;position:sticky;top:0;white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--panel2)}
+tbody tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+th.num{text-align:right}
+.rank{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:var(--panel2);font-weight:700;font-size:.82rem}
+.rank.top{background:var(--gold);color:var(--on-gold)}
+.tname{font-weight:600}
+.tname small{display:block;color:var(--muted);font-weight:400;font-size:.78rem}
+.stack{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--panel2);min-width:140px}
+.stack span{display:block;height:100%}
+.mbar{display:none;margin-top:6px}
+.score{font-size:1.05rem;font-weight:800}
+.zero{color:var(--muted);opacity:.55}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.74rem;font-weight:700;white-space:nowrap;border:1px solid}
+.b-tinggi{color:var(--warn);border-color:var(--warn)}
+.b-seimbang{color:var(--ok);border-color:var(--ok)}
+.b-rendah{color:var(--accent);border-color:var(--accent)}
+.col-active{background:rgba(245,197,66,.08)}
+.empty{text-align:center;padding:40px 16px;color:var(--muted)}
+.empty b{display:block;color:var(--text);font-size:1rem;margin-bottom:4px}
+.tfoot-note{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.8rem;color:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+
+/* Drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;opacity:0;pointer-events:none;transition:.2s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:var(--panel);border-left:1px solid var(--line2);z-index:90;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.drawer.open{transform:none}
+.d-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.d-head h3{margin:0;font-size:1.05rem}
+.d-head p{margin:2px 0 0;color:var(--muted);font-size:.82rem}
+.d-body{padding:18px 20px;overflow-y:auto;flex:1}
+.d-total{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.d-total .big{font-size:2.4rem;font-weight:800;color:var(--gold);line-height:1}
+.d-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 18px}
+.d-mini div{background:var(--panel2);border-radius:8px;padding:8px;text-align:center}
+.d-mini b{display:block;font-size:1.1rem}
+.d-mini span{font-size:.72rem;color:var(--muted)}
+.grp{margin-bottom:16px}
+.grp-h{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.85rem;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.grp-h span:first-child{display:flex;align-items:center;gap:8px}
+.role{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px dashed var(--line);font-size:.88rem}
+.role .acts{display:flex;gap:4px;flex:none}
+.role .m{font-weight:700;font-variant-numeric:tabular-nums;min-width:28px;text-align:right}
+.role.editing{background:rgba(245,197,66,.08);border-radius:6px}
+.formbox{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:8px}
+.formbox h4{margin:0 0 10px;font-size:.88rem}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fgrid .full{grid-column:1/-1}
+label.f{display:block;font-size:.76rem;color:var(--muted);margin-bottom:4px;font-weight:600}
+.frow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ferr{color:var(--danger);font-size:.8rem;margin-top:8px;min-height:1em}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
+.modal.open{display:flex}
+.mbox{background:var(--panel);border:1px solid var(--line2);border-radius:14px;width:100%;max-width:1000px;box-shadow:var(--shadow);animation:up .2s ease}
+.mbox.sm{max-width:400px}
+.mhead{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.mhead h3{margin:0;font-size:1.05rem}
+.mbody{padding:20px}
+@keyframes up{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);padding:0 20px;overflow-x:auto}
+.tab{background:transparent;border:none;border-bottom:2px solid transparent;padding:12px 14px;font-weight:600;color:var(--muted);white-space:nowrap}
+.tab.on{color:var(--text);border-bottom-color:var(--gold)}
+.tab .cnt{background:var(--warn);color:#1b1400;border-radius:999px;padding:0 7px;font-size:.72rem;margin-left:4px}
+.admin-grid{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}
+.admin-tbl{max-height:460px;overflow-y:auto}
+.admin-tbl table{font-size:.84rem}
+.admin-tbl tbody tr{cursor:default}
+.issue{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.issue h5{margin:0 0 4px;font-size:.88rem}
+.issue p{margin:0 0 8px;font-size:.82rem;color:var(--muted)}
+.issue ul{margin:0 0 8px;padding-left:18px;font-size:.84rem}
+.sec-title{font-size:.92rem;font-weight:700;margin:4px 0 10px}
+.okmsg{color:var(--ok);font-size:.88rem;padding:10px 0}
+.danger-zone{border:1px solid var(--danger);border-radius:10px;padding:14px;margin-top:20px}
+.danger-zone h4{margin:0 0 4px;color:var(--danger)}
+.dz-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.dz-row:first-of-type{border-top:none}
+.dz-row p{margin:0;font-size:.82rem;color:var(--muted)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+textarea{min-height:170px;font-family:Consolas,'Courier New',monospace;font-size:.82rem;resize:vertical}
+.hint{font-size:.8rem;color:var(--muted);margin:6px 0 10px}
+.preview{margin-top:12px;font-size:.84rem}
+.preview .bad{color:var(--danger)}
+.radio{display:flex;gap:14px;flex-wrap:wrap;font-size:.86rem;margin:10px 0}
+.radio label{display:flex;align-items:center;gap:6px;cursor:pointer}
+
+/* Login */
+.login{text-align:center;padding:28px}
+.login .ico{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;border:2px solid var(--gold);font-size:1.6rem}
+.login h3{margin:0}
+.login p{color:var(--muted);font-size:.85rem;margin:4px 0 18px}
+.login .fld{margin-bottom:10px;text-align:left}
+.pw{position:relative}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);font-size:.78rem}
+
+/* Toast */
+.toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{pointer-events:auto;background:var(--text);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:.88rem;font-weight:600;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);animation:up .2s ease}
+.toast.err{background:var(--danger);color:#fff}
+.toast button{background:none;border:1px solid currentColor;color:inherit;border-radius:6px;padding:2px 8px;font-weight:700;font-size:.8rem}
+
+footer{text-align:center;padding:18px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);background:var(--panel)}
+
+/* Responsive */
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.grid2,.admin-grid,.cols2{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .topbar{padding:10px 14px}.wrap{padding:14px}
+  .clock,.save-state,#printBtn .lbl{display:none}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .col-b,.col-n,.col-bar{display:none}
+  .mbar{display:flex}
+  .search input{width:100%}.search,.filters{width:100%}.filters select{flex:1}
+  .brow{grid-template-columns:96px 1fr 110px}
+  .col-st .badge{font-size:0;padding:0;width:12px;height:12px;border-width:6px}
+  th,td{padding:9px 8px}
+  .fgrid{grid-template-columns:1fr}
+  .modal{padding:0}.mbox{border-radius:0;min-height:100%}
+}
+
+/* Print */
+@media print{
+  body{background:#fff;color:#000}
+  .topbar .top-actions,.toolbar,.drawer,.scrim,.modal,.toasts,.grid2,footer{display:none!important}
+  .topbar{position:static;background:#fff;border-bottom:2px solid #000}
+  .panel,.kpi{border:1px solid #999;background:#fff}
+  .kpi .v,.score,.d-total .big{color:#000}
+  thead th{background:#eee;color:#000}
+  tbody tr{break-inside:avoid}
+  .tbl-wrap{overflow:visible;border:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">SMK<br>BBKH</div>
+    <div>
+      <h1>Agihan Tugas dan Pemberat Jawatan Guru</h1>
+      <p>SMK Bandar Bukit Kayu Hitam</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="clock" class="clock"></span>
+    <span id="saveState" class="save-state" title="Data disimpan dalam pelayar ini"></span>
+    <button class="btn ghost icon" id="themeBtn" title="Tukar tema terang/gelap" aria-label="Tukar tema">🌓</button>
+    <button class="btn ghost" id="printBtn" title="Cetak laporan">🖨 <span class="lbl">Cetak</span></button>
+    <button class="btn" id="loginBtn">🔒 Log masuk admin</button>
+    <span id="adminBox" hidden style="display:flex;gap:8px">
+      <button class="btn gold" id="manageBtn">⚙ Urus data</button>
+      <button class="btn ghost" id="logoutBtn">Log keluar</button>
+    </span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis" id="kpis" aria-label="Ringkasan"></section>
+
+  <section class="grid2">
+    <div class="panel">
+      <h2>Agihan mengikut bidang</h2>
+      <p class="sub">Jumlah markah pemberat bagi setiap bidang. Klik untuk tapis jadual.</p>
+      <div id="bidangSummary"></div>
+    </div>
+    <div class="panel">
+      <h2>Keseimbangan beban</h2>
+      <p class="sub">Berbanding purata. Klik untuk tapis jadual.</p>
+      <div id="statusSummary"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="toolbar">
+      <div class="chips" id="tabChips" role="tablist" aria-label="Bidang"></div>
+      <div class="filters">
+        <div class="search">
+          <label for="q" class="sr">Cari guru atau jawatan</label>
+          <input type="text" id="q" placeholder="Cari nama guru atau jawatan" autocomplete="off">
+        </div>
+        <label for="statusSel" class="sr">Status</label>
+        <select id="statusSel">
+          <option value="semua">Semua status</option>
+          <option value="tinggi">Beban tinggi</option>
+          <option value="seimbang">Seimbang</option>
+          <option value="rendah">Beban rendah</option>
+        </select>
+        <label for="sortSel" class="sr">Susun</label>
+        <select id="sortSel">
+          <option value="beban-desc">Beban tertinggi</option>
+          <option value="beban-asc">Beban terendah</option>
+          <option value="nama">Nama A–Z</option>
+          <option value="jawatan-desc">Paling banyak jawatan</option>
+        </select>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="tfoot-note">
+      <span id="countNote"></span>
+      <span class="legend">
+        <span><i class="dot" style="background:var(--cp)"></i>Pentadbiran</span>
+        <span><i class="dot" style="background:var(--ck)"></i>Kurikulum</span>
+        <span><i class="dot" style="background:var(--ch)"></i>HEM</span>
+        <span><i class="dot" style="background:var(--cko)"></i>Kokurikulum</span>
+      </span>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 SMK Bandar Bukit Kayu Hitam · Sistem Agihan Tugas Guru</footer>
+
+<!-- Drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Butiran guru" aria-hidden="true">
+  <div class="d-head">
+    <div><h3 id="dName"></h3><p id="dSub"></p></div>
+    <button class="ibtn" id="dClose" aria-label="Tutup">✕</button>
+  </div>
+  <div class="d-body" id="dBody"></div>
+</aside>
+
+<!-- Login -->
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="mbox sm">
+    <form class="login" id="loginForm" autocomplete="off">
+      <div class="ico">🔐</div>
+      <h3 id="loginTitle">Akses pentadbir</h3>
+      <p>Log masuk untuk mengurus data agihan tugas.</p>
+      <div class="fld"><label class="f" for="lUser">Nama pengguna</label><input type="text" id="lUser"></div>
+      <div class="fld"><label class="f" for="lPass">Kata laluan</label>
+        <div class="pw"><input type="password" id="lPass"><button type="button" id="pwToggle">Papar</button></div></div>
+      <div class="ferr" id="lErr"></div>
+      <div class="frow" style="justify-content:center">
+        <button type="button" class="btn ghost" data-close="loginModal">Batal</button>
+        <button type="submit" class="btn gold">Log masuk</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Admin -->
+<div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="mbox">
+    <div class="mhead"><h3 id="adminTitle">⚙ Urus data</h3><button class="ibtn" data-close="adminModal" aria-label="Tutup">✕</button></div>
+    <div class="tabs" id="adminTabs">
+      <button class="tab on" data-atab="rekod">Rekod jawatan</button>
+      <button class="tab" data-atab="import">Import dan eksport</button>
+      <button class="tab" data-atab="semak">Semakan data <span class="cnt" id="issueCnt" hidden></span></button>
+      <button class="tab" data-atab="tetapan">Tetapan</button>
+    </div>
+    <div class="mbody" id="adminBody"></div>
+  </div>
+</div>
+
+<!-- Confirm -->
+<div class="modal" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="mbox sm">
+    <div class="mhead"><h3 id="cTitle"></h3></div>
+    <div class="mbody">
+      <p id="cMsg" style="margin:0 0 12px;color:var(--muted);font-size:.9rem"></p>
+      <div id="cTypeWrap" hidden><label class="f" for="cType" id="cTypeLbl"></label><input type="text" id="cType" autocomplete="off"></div>
+      <div class="frow" style="justify-content:flex-end">
+        <button class="btn ghost" id="cNo">Batal</button>
+        <button class="btn gold" id="cYes">Teruskan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<datalist id="dlNama"></datalist>
+<datalist id="dlJawatan"></datalist>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+/* ================= DATA ASAL ================= */
+const SEED = [
+["HARMAN BIN MAT LIAS","HEM","AJK",10],
+["HARMAN BIN MAT LIAS","HEM","Setiausaha Program 3K",18],
+["HARMAN BIN MAT LIAS","Pentadbiran","Lembaga Pemeriksa Pelupusan Stok",10],
+["HARMAN BIN MAT LIAS","Pentadbiran","AJK Majlis Staf",10],
+["HARMAN BIN MAT LIAS","HEM","Guru Tingkatan",20],
+["HARMAN BIN MAT LIAS","Kokurikulum","Penolong Setiausaha",15],
+["HARMAN BIN MAT LIAS","HEM","Setiausaha Guru Penyayang",18],
+["HARMAN BIN MAT LIAS","Kokurikulum","Ketua Rumah Sukan",18],
+["NURUL HAZANI BT MOHD RADZHI","HEM","Penolong SU",15],
+["NURUL HAZANI BT MOHD RADZHI","Kokurikulum","Ketua STEM",20],
+["NURUL HAZANI BT MOHD RADZHI","Kurikulum","SU STEM",20],
+["NURUL HAZANI BT MOHD RADZHI","Kurikulum","Ketua Panitia Sains",25],
+["NURUL HAZANI BT MOHD RADZHI","Kurikulum","SU Peperiksaan",20],
+["JUWITA BT TAIB","HEM","Setiausaha Pengurusan Kelas",18],
+["JUWITA BT TAIB","HEM","Penolong SU",15],
+["JUWITA BT TAIB","Kokurikulum","Ketua P. Agama Islam",20],
+["JUWITA BT TAIB","Kurikulum","Ketua Panitia Pendidikan Islam",25],
+["JUWITA BT TAIB","Kokurikulum","Penolong Ketua",18],
+["AZRAIMAH BT ABDUL HAMID","Kurikulum","Setiausaha Kurikulum",25],
+["AZRAIMAH BT ABDUL HAMID","Pentadbiran","Setiausaha Perancangan Strategik",15],
+["AZRAIMAH BT ABDUL HAMID","Kurikulum","Ketua Panitia Sains Tambahan",25],
+["AZRAIMAH BT ABDUL HAMID","HEM","AJK",10],
+["AZRAIMAH BT ABDUL HAMID","Kokurikulum","Penolong Ketua",18],
+["NORIDA BT IBRAHIM","Kokurikulum","Ketua KRS",20],
+["NORIDA BT IBRAHIM","HEM","AJK",10],
+["NORIDA BT IBRAHIM","Pentadbiran","Guru Data",25],
+["NORIDA BT IBRAHIM","Pentadbiran","SU Sk@s",25],
+["NORIDA BT IBRAHIM","Pentadbiran","AJK PIBG",10],
+["NORIDA BT IBRAHIM","Pentadbiran","Naib Pengerusi Majlis Staf",15],
+["NORIDA BT IBRAHIM","Kurikulum","SU Pentadbir IDME",20],
+["NORIDA BT IBRAHIM","Kokurikulum","Penolong Ketua",18],
+["NURUL ATIKAH BT MUSTAFA KAMAL","Kokurikulum","SU Kokurikulum",25],
+["NURUL ATIKAH BT MUSTAFA KAMAL","HEM","Setiausaha Perhimpunan",18],
+["NURUL ATIKAH BT MUSTAFA KAMAL","Kurikulum","SU Jadual Waktu",20],
+["NURUL ATIKAH BT MUSTAFA KAMAL","Kurikulum","Ketua Panitia Geografi",25],
+["NURUL ATIKAH BT MUSTAFA KAMAL","Kokurikulum","Penolong Ketua",18],
+["WARDATUL AMANI BT RAMLEE","Kurikulum","Penolong SU",15],
+["WARDATUL AMANI BT RAMLEE","HEM","Setiausaha Kehadiran",18],
+["WARDATUL AMANI BT RAMLEE","HEM","Guru Tingkatan",20],
+["WARDATUL AMANI BT RAMLEE","Kurikulum","SU Intervensi",20],
+["WARDATUL AMANI BT RAMLEE","HEM","Penyelia Tingkatan",10],
+["WARDATUL AMANI BT RAMLEE","Kokurikulum","Penolong Ketua",18],
+["WARDATUL AMANI BT RAMLEE","Kokurikulum","Penolong Setiausaha",15],
+["MOHAMAD ANUAR BIN RAMLEE","Kurikulum","Ketua Rumah Sukan",18],
+["MOHAMAD ANUAR BIN RAMLEE","HEM","Setiausaha Pengawas",20],
+["MOHAMAD ANUAR BIN RAMLEE","Kurikulum","Ketua Panitia Sejarah",25],
+["MOHAMAD ANUAR BIN RAMLEE","HEM","Guru Tingkatan",20],
+["MOHAMAD ANUAR BIN RAMLEE","Kokurikulum","Penolong Ketua",18],
+["MOHAMAD ANUAR BIN RAMLEE","Kokurikulum","Ketua Rumah Sukan",18],
+["MOHAMAD ANUAR BIN RAMLEE","HEM","Penyelia Tingkatan",10],
+["MUHAMAD NADZRIN BIN MOHD NADZIR","Kokurikulum","Ketua PNB",20],
+["MUHAMAD NADZRIN BIN MOHD NADZIR","HEM","Penolong Setiausaha",15],
+["MUHAMAD NADZRIN BIN MOHD NADZIR","Pentadbiran","AJK PIBG",10],
+["MUHAMAD NADZRIN BIN MOHD NADZIR","Kurikulum","Ketua Panitia Matematik",25],
+["MUHAMAD NADZRIN BIN MOHD NADZIR","Kurikulum","SU Peperiksaan",20],
+["MUHAMAD NADZRIN BIN MOHD NADZIR","HEM","Guru Tingkatan",20],
+["MUHAMAD NADZRIN BIN MOHD NADZIR","Kokurikulum","Ketua Rumah Sukan",18],
+["MOHD RIDZHUAN BIN MD ISA","Kokurikulum","Penolong Ketua",18],
+["MOHD RIDZHUAN BIN MD ISA","HEM","Penolong Setiausaha",15],
+["MOHD RIDZHUAN BIN MD ISA","Kurikulum","Pen SU Pembestarian & Pendigitilan Sekolah",15],
+["MOHD RIDZHUAN BIN MD ISA","Kurikulum","SU Pusat Sumber (Guru Media)",25],
+["MOHD RIDZHUAN BIN MD ISA","Kurikulum","SU PBD",20],
+["MOHD RIDZHUAN BIN MD ISA","Kokurikulum","Penolong Ketua",18],
+["NUR JAWAHIR SYAZWANI BT JAFRI","Kokurikulum","Ketua BM",20],
+["NUR JAWAHIR SYAZWANI BT JAFRI","HEM","Penolong Setiausaha",15],
+["NUR JAWAHIR SYAZWANI BT JAFRI","Pentadbiran","SU LADAP",20],
+["NUR JAWAHIR SYAZWANI BT JAFRI","Kurikulum","SU MBMMBI",20],
+["NUR JAWAHIR SYAZWANI BT JAFRI","Kurikulum","Ketua Panitia Bahasa Melayu",25],
+["NUR JAWAHIR SYAZWANI BT JAFRI","Kokurikulum","penolong ketua",18],
+["ARIFAH BINTI ABIDIN","Kokurikulum","Ketua Kadet Polis",20],
+["ARIFAH BINTI ABIDIN","HEM","Setiusaha Pendaftaran/Pertukaran/Sijil",18],
+["ARIFAH BINTI ABIDIN","Kurikulum","Pen SU MBMMBI",15],
+["ARIFAH BINTI ABIDIN","Kurikulum","Ketua Panitia Bahasa Inggeris",25],
+["ARIFAH BINTI ABIDIN","Kurikulum","SU Kecemerlangan Akademik",25],
+["ARIFAH BINTI ABIDIN","Kurikulum","SU Headcount",20],
+["ARIFAH BINTI ABIDIN","Kokurikulum","penolong ketua",18],
+["MARZUAN EDZRIN BT MARZUKI","Kokurikulum","Ketua Pengakap",20],
+["MARZUAN EDZRIN BT MARZUKI","Pentadbiran","SU Takwim",20],
+["MARZUAN EDZRIN BT MARZUKI","Pentadbiran","SU PIBG",20],
+["MARZUAN EDZRIN BT MARZUKI","Kurikulum","Penolong SU",15],
+["MARZUAN EDZRIN BT MARZUKI","HEM","Guru Tingkatan",20],
+["MARZUAN EDZRIN BT MARZUKI","Kokurikulum","Penolong Ketua",18],
+["NURUL IZZAH BINTI MOHD FAUDZI","Kokurikulum","Ketua Bola Jaring",20],
+["NURUL IZZAH BINTI MOHD FAUDZI","HEM","Penolong Setiausaha",15],
+["NURUL IZZAH BINTI MOHD FAUDZI","HEM","AJK",10],
+["NURUL IZZAH BINTI MOHD FAUDZI","Pentadbiran","Lembaga Pemeriksa Pelupusan Aset",10],
+["NURUL IZZAH BINTI MOHD FAUDZI","Pentadbiran","Pemverifikasi Aset/Stok",10],
+["NURUL IZZAH BINTI MOHD FAUDZI","Kurikulum","Ketua Panitia PJPK",25],
+["NURUL IZZAH BINTI MOHD FAUDZI","HEM","Guru Tingkatan",20],
+["NURUL IZZAH BINTI MOHD FAUDZI","Kokurikulum","penolong ketua",18],
+["SYAMIN BIN SAMSUDIN","Kokurikulum","SU Sukan",25],
+["SYAMIN BIN SAMSUDIN","Kokurikulum","Ketua Rumah Sukan",18],
+["SYAMIN BIN SAMSUDIN","HEM","Setiausaha PPDa",18],
+["SYAMIN BIN SAMSUDIN","HEM","Guru Tingkatan",20],
+["SYAMIN BIN SAMSUDIN","HEM","Penyelia Tingkatan",10],
+["SYAMIN BIN SAMSUDIN","HEM","Penolong Setiausaha",15],
+["NUR ADILA BINTI AZIJAN","Kokurikulum","Ketua PPIM",20],
+["NUR ADILA BINTI AZIJAN","HEM","Setiausaha Surau/Zakat",18],
+["NUR ADILA BINTI AZIJAN","HEM","Penolong Setiausaha",15],
+["NUR ADILA BINTI AZIJAN","Pentadbiran","Bendahari Majlis Staf",15],
+["NUR ADILA BINTI AZIJAN","Kurikulum","Penolong SU Jadual Waktu",15],
+["NUR ADILA BINTI AZIJAN","HEM","Guru Tingkatan",20],
+["NUR ADILA BINTI AZIJAN","Kokurikulum","Penolong Ketua",18],
+["NUR ADILA BINTI AZIJAN","HEM","Penyelia Tingkatan",10],
+["AMIS ALISSA NABILLA BINTI ABDULLAH","Kokurikulum","Ketua Pencegahan Jenayah",20],
+["AMIS ALISSA NABILLA BINTI ABDULLAH","HEM","Setiausaha SPBT",18],
+["AMIS ALISSA NABILLA BINTI ABDULLAH","HEM","Penolong Setiausaha",15],
+["AMIS ALISSA NABILLA BINTI ABDULLAH","Pentadbiran","AJK Majlis Staf",10],
+["AMIS ALISSA NABILLA BINTI ABDULLAH","Kurikulum","Penolong SU Jadual Waktu",15],
+["AMIS ALISSA NABILLA BINTI ABDULLAH","HEM","Guru Tingkatan",20],
+["AMIS ALISSA NABILLA BINTI ABDULLAH","Kokurikulum","Penolong Ketua",18],
+["AMIS ALISSA NABILLA BINTI ABDULLAH","HEM","Penyelia Tingkatan",10],
+["NORIQWANA BINTI MOHD NOOR","Kokurikulum","Ketua Doktor Muda",20],
+["NORIQWANA BINTI MOHD NOOR","HEM","AJK",10],
+["NORIQWANA BINTI MOHD NOOR","Kurikulum","SU KBAT/PAK21/TS25",20],
+["NORIQWANA BINTI MOHD NOOR","Kokurikulum","penolong ketua",18],
+["NORIQWANA BINTI MOHD NOOR","HEM","Setiusaha Kantin",18],
+["NORIQWANA BINTI MOHD NOOR","HEM","Setiausaha Bencana",18],
+["MOHD HAFARIS BIN HASSAN","Kokurikulum","Ketua Bola Tampar",20],
+["MOHD HAFARIS BIN HASSAN","HEM","Setiausaha Disiplin",25],
+["MOHD HAFARIS BIN HASSAN","HEM","AJK",10],
+["MOHD HAFARIS BIN HASSAN","Pentadbiran","Pemeriksa Aset",20],
+["MOHD HAFARIS BIN HASSAN","Pentadbiran","Pengerusi Majli Staf",15],
+["MOHD HAFARIS BIN HASSAN","Kokurikulum","Ketua Rumah Sukan",18],
+["MOHD HAFARIS BIN HASSAN","Kokurikulum","penolong ketua",18],
+["NUR AZLINA ILYANI BT AZIZAN","Kokurikulum","Penolong Ketua",18],
+["NUR AZLINA ILYANI BT AZIZAN","HEM","Setiausaha Hal Ehwal Murid (HEM)",25],
+["NUR AZLINA ILYANI BT AZIZAN","HEM","AJK",10],
+["NUR AZLINA ILYANI BT AZIZAN","Pentadbiran","Lembaga Pemeriksa Pelupusan Aset",10],
+["NUR AZLINA ILYANI BT AZIZAN","Kurikulum","Ketua Panitia RBT",25],
+["NORAZIMAH BT YUSOF","HEM","Penolong Setiausaha",15],
+["NORAZIMAH BT YUSOF","Kurikulum","SU Pembestarian & Pendigitilan Sekolah",20],
+["NORAZIMAH BT YUSOF","Kurikulum","Ketua Panitia ASK/SK",25],
+["NORAZIMAH BT YUSOF","Kurikulum","SU SPM",25],
+["NORAZIMAH BT YUSOF","HEM","Guru Tingkatan",20],
+["NORAZIMAH BT YUSOF","Kokurikulum","Penolong Ketua",18],
+["NORAZIMAH BT YUSOF","Kokurikulum","Penolong Ketua",18],
+["SHAHIDA BT SAMSUDIN","Kokurikulum","Ketua Kelab Kerjaya",20],
+["SHAHIDA BT SAMSUDIN","HEM","Guru Bimbingan dan Kaunseling",25],
+["SHAHIDA BT SAMSUDIN","HEM","Penolong Setiausaha",15],
+["SHAHIDA BT SAMSUDIN","Pentadbiran","SU Induk",25],
+["SHAHIDA BT SAMSUDIN","Pentadbiran","AJK Majlis Staf",10],
+["SHAHIDA BT SAMSUDIN","HEM","AJK",10],
+["HAJAR SHARIPAH BINTI MOHAMAD","Kokurikulum","Ketua Rukunegara",20],
+["HAJAR SHARIPAH BINTI MOHAMAD","HEM","Penolong Setiausaha",15],
+["HAJAR SHARIPAH BINTI MOHAMAD","HEM","AJK",10],
+["HAJAR SHARIPAH BINTI MOHAMAD","Pentadbiran","Pemeriksa Aset",20],
+["HAJAR SHARIPAH BINTI MOHAMAD","Kurikulum","Ketua Panitia PSV",25],
+["HAJAR SHARIPAH BINTI MOHAMAD","Kurikulum","Penolong SU",15],
+["HAJAR SHARIPAH BINTI MOHAMAD","HEM","Guru Tingkatan",20],
+["ERNY UMIRA BT MOHD WASIS","Kokurikulum","Ketua Kelab Koperasi",20],
+["ERNY UMIRA BT MOHD WASIS","HEM","Setiausaha Kesihatan",18],
+["ERNY UMIRA BT MOHD WASIS","HEM","AJK",10],
+["ERNY UMIRA BT MOHD WASIS","Pentadbiran","SU Majlis Staf",15],
+["ERNY UMIRA BT MOHD WASIS","Kurikulum","Penolong SU",15],
+["ERNY UMIRA BT MOHD WASIS","Kurikulum","AJK NILAM",25],
+["ERNY UMIRA BT MOHD WASIS","HEM","Guru Tingkatan",20],
+["LUQMAN NULHAKIM BIN ISMAIL","Kokurikulum","Ketua Sepaktakraw",20],
+["LUQMAN NULHAKIM BIN ISMAIL","Pentadbiran","SU Takwim",20],
+["LUQMAN NULHAKIM BIN ISMAIL","Pentadbiran","Setiausaha Perancangan Strategik",15],
+["LUQMAN NULHAKIM BIN ISMAIL","Kurikulum","Pen SU STEM",15],
+["LUQMAN NULHAKIM BIN ISMAIL","HEM","Guru Tingkatan",20],
+["LUQMAN NULHAKIM BIN ISMAIL","Kokurikulum","Penolong Ketua",18],
+["NUR AMEERA BINTI SALIM","Kokurikulum","Ketua BSMM",20],
+["NUR AMEERA BINTI SALIM","HEM","Penolong Setiausaha",15],
+["NUR AMEERA BINTI SALIM","HEM","AJK",10],
+["NUR AMEERA BINTI SALIM","HEM","Guru Tingkatan",20],
+["NUR AMEERA BINTI SALIM","Kokurikulum","penolong ketua",18],
+["NUR AMEERA BINTI SALIM","HEM","Penyelia Tingkatan",10],
+["NURUL SHATIRAH BINTI ABD MANAB","Kokurikulum","Ketua Boules (petanque)",20],
+["NURUL SHATIRAH BINTI ABD MANAB","HEM","Setiausaha Bantuan/Biasiswa",20],
+["NURUL SHATIRAH BINTI ABD MANAB","HEM","Penolong Setiausaha",15],
+["NURUL SHATIRAH BINTI ABD MANAB","Kurikulum","Pen SU Kajian Tindakan dan Inovasi",15],
+["NURUL SHATIRAH BINTI ABD MANAB","HEM","Guru Tingkatan",20],
+["NURUL SHATIRAH BINTI ABD MANAB","Kokurikulum","penolong ketua",18],
+["NURUL SHATIRAH BINTI ABD MANAB","Kokurikulum","penolong ketua",18]
+];
+
+/* ================= KONFIGURASI ================= */
+const BIDANG = ['Pentadbiran','Kurikulum','HEM','Kokurikulum'];
+const BCOL = {Pentadbiran:'var(--cp)',Kurikulum:'var(--ck)',HEM:'var(--ch)',Kokurikulum:'var(--cko)'};
+const BSHORT = {Pentadbiran:'Tadbir',Kurikulum:'Kuri',HEM:'HEM',Kokurikulum:'Koko'};
+const STORE='smkbbkh_agihan_v2', BACKUP=STORE+'_backup', CRED=STORE+'_cred', THEME=STORE+'_theme', SESSION=STORE+'_admin';
+const THRESH = 0.2; // ±20% dari purata
+
+/* ================= UTILITI ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let _uid = 0; const newId = () => Date.now().toString(36) + (_uid++).toString(36);
+const fmt = n => (Math.round(n*10)/10).toLocaleString('ms-MY');
+const ls = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+function hash(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);}
+const DEFAULT_CRED = hash('admin:admin123');
+
+function normNama(s){ return String(s||'').trim().replace(/\s+/g,' ').toUpperCase(); }
+function normBidang(s){
+  const t = String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+  if(!t) return null;
+  if(t.startsWith('pentadbir') || t==='tadbir') return 'Pentadbiran';
+  if(t.startsWith('ko-k') || t.startsWith('kokurikulum') || t==='koko') return 'Kokurikulum';
+  if(t.startsWith('kurikulum') || t==='kuri') return 'Kurikulum';
+  if(t==='hem' || t.includes('hal ehwal')) return 'HEM';
+  return null;
+}
+const FIX = {setiusaha:'Setiausaha', majli:'Majlis', pendigitilan:'Pendigitalan'};
+function normJawatan(s){
+  return String(s||'').trim().replace(/\s+/g,' ').split(' ').map(w=>{
+    const low = w.toLowerCase();
+    if(FIX[low]) return FIX[low];
+    if(low==='dan') return 'dan';
+    if(/[A-Z]/.test(w.slice(1))) return w;          // SU, PIBG, PPDa
+    if(/[^a-zA-Z()]/.test(w)) return w;             // Sk@s, P., &, KBAT/PAK21
+    return w.replace(/[a-zA-Z]+/, m => m[0].toUpperCase() + m.slice(1).toLowerCase());
+  }).join(' ');
+}
+function makeRec(n,b,j,m){
+  const nama=normNama(n), bidang=normBidang(b), jawatan=normJawatan(j), markah=Number(m);
+  if(!nama || !bidang || !jawatan || !isFinite(markah) || String(m).trim()==='') return null;
+  return {id:newId(), nama, bidang, jawatan, markah:Math.round(markah)};
+}
+const keyDup = r => (r.nama+'|'+r.bidang+'|'+r.jawatan).toLowerCase();
+
+/* ================= STATE ================= */
+const state = {
+  data:[], tab:'Semua', sort:'beban-desc', status:'semua', q:'',
+  admin:false, drawer:null, dEditId:null, aEditId:null, atab:'rekod', aq:'', importRows:null, savedAt:null
+};
+
+function load(){
+  const raw = ls.get(STORE);
+  if(raw){
+    try{ const s = JSON.parse(raw); if(s && Array.isArray(s.data)){ state.data = s.data; state.savedAt = s.savedAt; return; } }catch(e){}
+  }
+  state.data = SEED.map(r => makeRec(...r)).filter(Boolean);
+  persist();
+}
+function persist(){
+  state.savedAt = new Date().toISOString();
+  const ok = ls.set(STORE, JSON.stringify({v:2, savedAt:state.savedAt, data:state.data}));
+  if(!ok) toast('Data tidak dapat disimpan dalam pelayar ini. Gunakan Eksport JSON sebagai sandaran.','err');
+  updateSaveState();
+}
+function backup(label){
+  ls.set(BACKUP, JSON.stringify({savedAt:new Date().toISOString(), label, data:state.data}));
+}
+function commit(msg, undoData){
+  persist(); renderAll();
+  if(msg) toast(msg, '', undoData ? {label:'Batal', fn:()=>{ state.data = undoData; persist(); renderAll(); toast('Tindakan dibatalkan'); }} : null);
+}
+function updateSaveState(){
+  const el = $('#saveState'); if(!state.savedAt){ el.textContent=''; return; }
+  const d = new Date(state.savedAt);
+  el.textContent = '✓ Disimpan ' + d.toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit'});
+}
+
+/* ================= KIRAAN ================= */
+function teachers(){
+  const map = new Map();
+  for(const r of state.data){
+    let t = map.get(r.nama);
+    if(!t){ t = {nama:r.nama, roles:[], total:0, Pentadbiran:0, Kurikulum:0, HEM:0, Kokurikulum:0}; map.set(r.nama,t); }
+    t.roles.push(r); t.total += r.markah; t[r.bidang] += r.markah;
+  }
+  return [...map.values()];
+}
+function rankAndStatus(list, key){
+  const rows = list.filter(t => t[key] > 0).map(t => ({...t, score:t[key], count: key==='total' ? t.roles.length : t.roles.filter(r=>r.bidang===key).length}));
+  const avg = rows.length ? rows.reduce((a,r)=>a+r.score,0)/rows.length : 0;
+  [...rows].sort((a,b)=>b.score-a.score).forEach((r,i,arr)=>{ r.rank = (i>0 && arr[i-1].score===r.score) ? arr[i-1].rank : i+1; });
+  rows.forEach(r => { r.diff = r.score-avg; r.status = r.score >= avg*(1+THRESH) ? 'tinggi' : r.score <= avg*(1-THRESH) ? 'rendah' : 'seimbang'; });
+  return {rows, avg};
+}
+function view(){
+  const all = teachers();
+  const key = state.tab==='Semua' ? 'total' : state.tab;
+  return {all, key, ...rankAndStatus(all, key)};
+}
+const STATUS_LBL = {tinggi:'Beban tinggi', seimbang:'Seimbang', rendah:'Beban rendah'};
+
+/* ================= RENDER UTAMA ================= */
+function renderAll(){
+  const v = view();
+  renderKPI(v); renderBidang(); renderStatus(v); renderTabs(); renderTable(v);
+  if(state.drawer) renderDrawer();
+  if($('#adminModal').classList.contains('open')) refreshAdmin();
+  updateLists(); updateIssueCount();
+}
+
+function renderKPI(v){
+  const rows = v.rows, n = rows.length;
+  const sorted = [...rows].sort((a,b)=>b.score-a.score);
+  const hi = sorted[0], lo = sorted[n-1];
+  const jaw = rows.reduce((a,r)=>a+r.count,0);
+  const tinggi = rows.filter(r=>r.status==='tinggi').length;
+  const label = state.tab==='Semua' ? '' : ' · '+state.tab;
+  $('#kpis').innerHTML = [
+    ['Guru'+label, n, 'mempunyai jawatan'],
+    ['Jawatan', jaw, 'jumlah agihan'],
+    ['Purata beban', fmt(v.avg), 'markah seorang', 'hl'],
+    ['Tertinggi', hi?hi.score:'–', hi?hi.nama:''],
+    ['Terendah', lo?lo.score:'–', lo?lo.nama:''],
+    ['Beban tinggi', tinggi, '≥ '+fmt(v.avg*(1+THRESH))+' markah']
+  ].map(([l,val,note,cls])=>`<div class="kpi ${cls||''}"><div class="l">${esc(l)}</div><div class="v">${esc(val)}</div><div class="n" title="${esc(note)}">${esc(note)}</div></div>`).join('');
+}
+
+function renderBidang(){
+  const tot = {}, guru = {}, jaw = {};
+  BIDANG.forEach(b=>{tot[b]=0; guru[b]=new Set(); jaw[b]=0;});
+  state.data.forEach(r=>{ tot[r.bidang]+=r.markah; guru[r.bidang].add(r.nama); jaw[r.bidang]++; });
+  const grand = Object.values(tot).reduce((a,b)=>a+b,0) || 1;
+  const max = Math.max(...Object.values(tot), 1);
+  $('#bidangSummary').innerHTML = BIDANG.map(b=>`
+    <div class="brow ${state.tab===b?'on':''}" data-tab="${b}" role="button" tabindex="0" aria-label="Tapis ${b}">
+      <div class="name"><span class="dot" style="background:${BCOL[b]}"></span>${b}</div>
+      <div class="track"><span style="width:${tot[b]/max*100}%;background:${BCOL[b]}"></span></div>
+      <div class="meta"><b>${tot[b]}</b> · ${Math.round(tot[b]/grand*100)}%<br>${jaw[b]} jawatan · ${guru[b].size} guru</div>
+    </div>`).join('');
+}
+
+function renderStatus(v){
+  const c = {tinggi:0,seimbang:0,rendah:0};
+  v.rows.forEach(r=>c[r.status]++);
+  const col = {tinggi:'var(--warn)',seimbang:'var(--ok)',rendah:'var(--accent)'};
+  $('#statusSummary').innerHTML = `<div class="sgrid">${['tinggi','seimbang','rendah'].map(s=>`
+    <button class="sbox ${state.status===s?'on':''}" data-status="${s}">
+      <div class="c" style="color:${col[s]}">${c[s]}</div><div class="t">${STATUS_LBL[s]}</div>
+    </button>`).join('')}</div>
+    <div class="range">Purata <b>${fmt(v.avg)}</b> markah${state.tab!=='Semua'?' ('+esc(state.tab)+')':''}. Julat seimbang: ${fmt(v.avg*(1-THRESH))} hingga ${fmt(v.avg*(1+THRESH))} (±${THRESH*100}%).</div>`;
+}
+
+function renderTabs(){
+  const all = teachers();
+  const n = b => b==='Semua' ? all.length : all.filter(t=>t[b]>0).length;
+  $('#tabChips').innerHTML = ['Semua',...BIDANG].map(b=>`
+    <button class="chip ${state.tab===b?'on':''}" data-tab="${b}" role="tab" aria-selected="${state.tab===b}">
+      ${b!=='Semua'?`<span class="dot" style="background:${BCOL[b]}"></span>`:''}${b==='Semua'?'Keseluruhan':b} <span style="opacity:.7">${n(b)}</span>
+    </button>`).join('');
+}
+
+function stackBar(t, max){
+  return `<div class="stack" style="width:${Math.max(t.total/max*100,4)}%">${BIDANG.map(b=>t[b]?`<span style="width:${t[b]/t.total*100}%;background:${BCOL[b]}" title="${b}: ${t[b]}"></span>`:'').join('')}</div>`;
+}
+
+function renderTable(v){
+  const q = state.q.trim().toLowerCase();
+  let rows = v.rows.filter(r => {
+    if(state.status!=='semua' && r.status!==state.status) return false;
+    if(!q) return true;
+    return r.nama.toLowerCase().includes(q) || r.roles.some(x=>x.jawatan.toLowerCase().includes(q));
+  });
+  const s = state.sort;
+  rows.sort((a,b)=> s==='beban-asc' ? a.score-b.score || a.nama.localeCompare(b.nama)
+                  : s==='nama' ? a.nama.localeCompare(b.nama)
+                  : s==='jawatan-desc' ? b.count-a.count || b.score-a.score
+                  : b.score-a.score || a.nama.localeCompare(b.nama));
+  const max = Math.max(...v.all.map(t=>t.total), 1);
+  const scoreLbl = state.tab==='Semua' ? 'Jumlah' : 'Markah '+BSHORT[state.tab];
+  $('#thead').innerHTML = `<tr><th>#</th><th>Guru</th><th class="col-bar">Pecahan bidang</th>
+    ${BIDANG.map(b=>`<th class="num col-b ${state.tab===b?'col-active':''}">${BSHORT[b]}</th>`).join('')}
+    <th class="num col-n">Jawatan</th><th class="num">${scoreLbl}</th><th class="col-st">Status</th></tr>`;
+  if(!rows.length){
+    $('#tbody').innerHTML = `<tr><td colspan="10" class="empty"><b>Tiada guru sepadan</b>Cuba ubah carian atau penapis.<br><br><button class="btn sm" data-act="reset-filter">Set semula penapis</button></td></tr>`;
+  } else {
+    $('#tbody').innerHTML = rows.map(r=>{
+      const match = q && !r.nama.toLowerCase().includes(q) ? r.roles.filter(x=>x.jawatan.toLowerCase().includes(q)).map(x=>x.jawatan) : [];
+      return `<tr data-nama="${esc(r.nama)}" tabindex="0">
+        <td><span class="rank ${r.rank<=3&&state.sort==='beban-desc'?'top':''}">${r.rank}</span></td>
+        <td class="tname">${esc(r.nama)}${match.length?`<small>Padanan: ${esc(match.join(', '))}</small>`:''}<div class="mbar">${stackBar(r,max)}</div></td>
+        <td class="col-bar">${stackBar(r,max)}</td>
+        ${BIDANG.map(b=>`<td class="num col-b ${state.tab===b?'col-active':''} ${r[b]?'':'zero'}">${r[b]||'–'}</td>`).join('')}
+        <td class="num col-n">${r.count}</td>
+        <td class="num"><span class="score">${r.score}</span></td>
+        <td class="col-st"><span class="badge b-${r.status}" title="${r.diff>=0?'+':''}${fmt(r.diff)} dari purata">${STATUS_LBL[r.status]}</span></td>
+      </tr>`;}).join('');
+  }
+  $('#countNote').textContent = `Memaparkan ${rows.length} daripada ${v.rows.length} guru. Klik baris untuk butiran.`;
+}
+
+/* ================= DRAWER ================= */
+function openDrawer(nama){
+  state.drawer = nama; state.dEditId = null;
+  renderDrawer();
+  $('#drawer').classList.add('open'); $('#scrim').classList.add('open');
+  $('#drawer').setAttribute('aria-hidden','false');
+  setTimeout(()=>$('#dClose').focus(), 50);
+}
+function closeDrawer(){
+  state.drawer = null; state.dEditId = null;
+  $('#drawer').classList.remove('open'); $('#scrim').classList.remove('open');
+  $('#drawer').setAttribute('aria-hidden','true');
+}
+function renderDrawer(){
+  const {rows, avg} = rankAndStatus(teachers(), 'total');
+  const t = rows.find(x=>x.nama===state.drawer);
+  if(!t){ closeDrawer(); return; }
+  $('#dName').textContent = t.nama;
+  $('#dSub').textContent = `Kedudukan #${t.rank} daripada ${rows.length} guru · ${t.roles.length} jawatan`;
+  const editing = state.dEditId ? state.data.find(r=>r.id===state.dEditId) : null;
+  const groups = BIDANG.map(b=>{
+    const rs = t.roles.filter(r=>r.bidang===b);
+    if(!rs.length) return '';
+    return `<div class="grp"><div class="grp-h"><span><span class="dot" style="background:${BCOL[b]}"></span>${b}</span><span>${t[b]}</span></div>
+      ${rs.map(r=>`<div class="role ${editing&&editing.id===r.id?'editing':''}"><span>${esc(r.jawatan)}</span>
+        <span style="display:flex;align-items:center;gap:8px"><span class="m">${r.markah}</span>
+        ${state.admin?`<span class="acts"><button class="ibtn" data-act="d-edit" data-id="${r.id}" aria-label="Edit ${esc(r.jawatan)}">✎</button><button class="ibtn del" data-act="d-del" data-id="${r.id}" aria-label="Padam ${esc(r.jawatan)}">🗑</button></span>`:''}</span></div>`).join('')}
+    </div>`;
+  }).join('');
+  const diffTxt = `${t.diff>=0?'+':''}${fmt(t.diff)} berbanding purata ${fmt(avg)}`;
+  $('#dBody').innerHTML = `
+    <div class="d-total"><span class="big">${t.total}</span><span>markah beban</span></div>
+    <span class="badge b-${t.status}">${STATUS_LBL[t.status]}</span> <span style="font-size:.82rem;color:var(--muted);margin-left:6px">${diffTxt}</span>
+    <div style="margin-top:14px">${stackBar(t, t.total)}</div>
+    <div class="d-mini">${BIDANG.map(b=>`<div><b style="color:${BCOL[b]}">${t[b]}</b><span>${BSHORT[b]}</span></div>`).join('')}</div>
+    ${groups}
+    ${state.admin ? `
+    <div class="formbox">
+      <h4>${editing?'Kemas kini jawatan':'Tambah jawatan untuk guru ini'}</h4>
+      <div class="fgrid">
+        <div><label class="f" for="dBidang">Bidang</label><select id="dBidang" style="width:100%">${BIDANG.map(b=>`<option ${editing&&editing.bidang===b?'selected':''}>${b}</option>`).join('')}</select></div>
+        <div><label class="f" for="dMarkah">Pemberat</label><input type="number" id="dMarkah" min="0" value="${editing?editing.markah:''}" placeholder="0"></div>
+        <div class="full"><label class="f" for="dJawatan">Jawatan</label><input type="text" id="dJawatan" list="dlJawatan" value="${editing?esc(editing.jawatan):''}" placeholder="SU Peperiksaan"></div>
+      </div>
+      <div class="ferr" id="dErr"></div>
+      <div class="frow">
+        <button class="btn gold" data-act="d-save">${editing?'Simpan perubahan':'+ Tambah jawatan'}</button>
+        ${editing?'<button class="btn ghost" data-act="d-cancel">Batal</button>':''}
+      </div>
+    </div>
+    <div class="frow" style="margin-top:18px;justify-content:space-between">
+      <button class="btn sm" data-act="d-rename">Tukar nama guru</button>
+      <button class="btn sm danger" data-act="d-delall">Padam guru ini</button>
+    </div>` : `<p class="hint" style="margin-top:16px">Log masuk sebagai admin untuk mengubah jawatan guru ini.</p>`}`;
+}
+
+/* ================= ADMIN ================= */
+function openAdmin(tab){
+  if(!state.admin) return;
+  if(tab) state.atab = tab;
+  openModal('adminModal');
+  buildAdmin();
+}
+function buildAdmin(){
+  document.querySelectorAll('#adminTabs .tab').forEach(b=>b.classList.toggle('on', b.dataset.atab===state.atab));
+  const body = $('#adminBody');
+  if(state.atab==='rekod'){
+    body.innerHTML = `<div class="admin-grid">
+      <div class="formbox" style="margin:0">
+        <h4 id="aFormTitle">Tambah rekod baharu</h4>
+        <div style="display:grid;gap:10px">
+          <div><label class="f" for="aNama">Nama guru</label><input type="text" id="aNama" list="dlNama" placeholder="Taip atau pilih nama"></div>
+          <div><label class="f" for="aBidang">Bidang</label><select id="aBidang" style="width:100%">${BIDANG.map(b=>`<option>${b}</option>`).join('')}</select></div>
+          <div><label class="f" for="aJawatan">Jawatan</label><input type="text" id="aJawatan" list="dlJawatan" placeholder="SU Peperiksaan"></div>
+          <div><label class="f" for="aMarkah">Pemberat (markah)</label><input type="number" id="aMarkah" min="0" placeholder="0"></div>
+        </div>
+        <p class="hint">Pemberat diisi automatik jika jawatan yang sama sudah wujud.</p>
+        <div class="ferr" id="aErr"></div>
+        <div class="frow"><button class="btn gold" data-act="a-save" id="aSaveBtn">+ Tambah rekod</button><button class="btn ghost" data-act="a-cancel">Kosongkan</button></div>
+      </div>
+      <div>
+        <div class="search" style="margin-bottom:10px"><label for="aSearch" class="sr">Cari rekod</label><input type="text" id="aSearch" placeholder="Cari nama, bidang atau jawatan" style="width:100%" value="${esc(state.aq)}"></div>
+        <div class="tbl-wrap admin-tbl"><table><thead><tr><th>Nama</th><th>Bidang</th><th>Jawatan</th><th class="num">Markah</th><th></th></tr></thead><tbody id="aTbody"></tbody></table></div>
+        <div class="tfoot-note"><span id="aCount"></span></div>
+      </div></div>`;
+    renderAdminRecords();
+  }
+  else if(state.atab==='import'){
+    body.innerHTML = `<div class="cols2">
+      <div>
+        <div class="sec-title">Import data</div>
+        <p class="hint">Salin dari Excel (4 lajur: Nama, Bidang, Jawatan, Pemberat) dan tampal di bawah, atau pilih fail CSV. Baris tajuk diabaikan secara automatik.</p>
+        <textarea id="impText" placeholder="NAMA GURU&#9;Kurikulum&#9;SU Peperiksaan&#9;20"></textarea>
+        <div class="frow" style="margin-top:8px"><label class="btn sm">📄 Pilih fail CSV<input type="file" id="impFile" accept=".csv,.txt,.tsv" hidden></label></div>
+        <div class="radio">
+          <label><input type="radio" name="impMode" value="tambah" checked> Tambah kepada data sedia ada</label>
+          <label><input type="radio" name="impMode" value="ganti"> Ganti semua data</label>
+        </div>
+        <label style="font-size:.86rem;display:flex;gap:6px;align-items:center"><input type="checkbox" id="impSkip" checked> Langkau rekod yang sudah wujud</label>
+        <div class="frow"><button class="btn" data-act="imp-check">Semak data</button><button class="btn gold" data-act="imp-go" id="impGo" hidden>Sahkan import</button></div>
+        <div class="preview" id="impPreview"></div>
+      </div>
+      <div>
+        <div class="sec-title">Eksport dan sandaran</div>
+        <div class="dz-row"><div><b>Rekod jawatan (CSV)</b><p>Semua rekod, boleh dibuka dalam Excel.</p></div><button class="btn sm" data-act="exp-csv">Muat turun</button></div>
+        <div class="dz-row"><div><b>Ringkasan guru (CSV)</b><p>Jumlah beban dan pecahan bidang setiap guru.</p></div><button class="btn sm" data-act="exp-sum">Muat turun</button></div>
+        <div class="dz-row"><div><b>Sandaran penuh (JSON)</b><p>Simpan fail ini untuk pindah ke komputer lain.</p></div><button class="btn sm" data-act="exp-json">Muat turun</button></div>
+        <div class="dz-row"><div><b>Pulihkan dari sandaran</b><p>Gantikan data semasa dengan fail JSON.</p></div><label class="btn sm">Pilih fail<input type="file" id="restoreFile" accept=".json" hidden></label></div>
+      </div></div>`;
+  }
+  else if(state.atab==='semak'){ renderIssues(); }
+  else if(state.atab==='tetapan'){
+    const bk = ls.get(BACKUP); let bkInfo = 'Tiada sandaran automatik.';
+    try{ if(bk){ const b = JSON.parse(bk); bkInfo = `Sandaran ${new Date(b.savedAt).toLocaleString('ms-MY')} (${b.data.length} rekod) sebelum "${esc(b.label)}".`; } }catch(e){}
+    body.innerHTML = `<div class="cols2">
+      <div class="formbox" style="margin:0">
+        <h4>Tukar kata laluan admin</h4>
+        <div style="display:grid;gap:10px">
+          <div><label class="f" for="pOld">Kata laluan semasa</label><input type="password" id="pOld"></div>
+          <div><label class="f" for="pUser">Nama pengguna baharu</label><input type="text" id="pUser" value="${esc(ls.get(CRED+'_u')||'admin')}"></div>
+          <div><label class="f" for="pNew">Kata laluan baharu</label><input type="password" id="pNew"></div>
+          <div><label class="f" for="pNew2">Ulang kata laluan baharu</label><input type="password" id="pNew2"></div>
+        </div>
+        <div class="ferr" id="pErr"></div>
+        <div class="frow"><button class="btn gold" data-act="pw-save">Simpan kata laluan</button></div>
+        <p class="hint">Kata laluan disimpan dalam pelayar ini sahaja. Ini halangan asas, bukan keselamatan sebenar.</p>
+      </div>
+      <div>
+        <div class="danger-zone">
+          <h4>Zon bahaya</h4>
+          <p class="hint" style="margin-top:0">Sandaran dibuat secara automatik sebelum setiap tindakan di bawah.</p>
+          <div class="dz-row"><div><b>Pulihkan sandaran automatik</b><p>${bkInfo}</p></div><button class="btn sm" data-act="dz-restore" ${bk?'':'disabled'}>Pulihkan</button></div>
+          <div class="dz-row"><div><b>Set semula ke data asal</b><p>Kembali kepada ${SEED.length} rekod asal sistem.</p></div><button class="btn sm danger" data-act="dz-reset">Set semula</button></div>
+          <div class="dz-row"><div><b>Padam semua data</b><p>Semua ${state.data.length} rekod akan dipadam.</p></div><button class="btn sm danger" data-act="dz-erase">Padam semua</button></div>
+        </div>
+      </div></div>`;
+  }
+}
+function refreshAdmin(){
+  if(state.atab==='rekod') renderAdminRecords();
+  else if(state.atab==='semak') renderIssues();
+  else if(state.atab==='tetapan') buildAdmin();
+}
+function renderAdminRecords(){
+  const tb = $('#aTbody'); if(!tb) return;
+  const q = state.aq.trim().toLowerCase();
+  const rows = state.data.filter(r => !q || (r.nama+' '+r.bidang+' '+r.jawatan).toLowerCase().includes(q))
+    .sort((a,b)=>a.nama.localeCompare(b.nama) || BIDANG.indexOf(a.bidang)-BIDANG.indexOf(b.bidang));
+  tb.innerHTML = rows.length ? rows.map(r=>`<tr style="${state.aEditId===r.id?'background:rgba(245,197,66,.1)':''}">
+    <td>${esc(r.nama)}</td><td><span class="dot" style="background:${BCOL[r.bidang]};display:inline-block;margin-right:6px"></span>${r.bidang}</td>
+    <td>${esc(r.jawatan)}</td><td class="num">${r.markah}</td>
+    <td style="white-space:nowrap;text-align:right"><button class="ibtn" data-act="a-edit" data-id="${r.id}" aria-label="Edit">✎</button> <button class="ibtn del" data-act="a-del" data-id="${r.id}" aria-label="Padam">🗑</button></td></tr>`).join('')
+    : `<tr><td colspan="5" class="empty">Tiada rekod sepadan.</td></tr>`;
+  $('#aCount').textContent = `${rows.length} daripada ${state.data.length} rekod`;
+}
+
+/* ===== Semakan data ===== */
+function findIssues(){
+  const dup = new Map(), cross = new Map(), mk = new Map();
+  for(const r of state.data){
+    const k = keyDup(r); if(!dup.has(k)) dup.set(k,[]); dup.get(k).push(r);
+    const c = (r.nama+'|'+r.jawatan).toLowerCase(); if(!cross.has(c)) cross.set(c,[]); cross.get(c).push(r);
+    const j = r.jawatan.toLowerCase(); if(!mk.has(j)) mk.set(j,[]); mk.get(j).push(r);
+  }
+  const dups = [...dup.values()].filter(g=>g.length>1);
+  const crosses = [...cross.values()].filter(g=>new Set(g.map(r=>r.bidang)).size>1);
+  const markahs = [...mk.values()].filter(g=>new Set(g.map(r=>r.markah)).size>1);
+  const spell = state.data.filter(r=>normJawatan(r.jawatan)!==r.jawatan);
+  return {dups, crosses, markahs, spell, total: dups.length+crosses.length+markahs.length+(spell.length?1:0)};
+}
+function updateIssueCount(){
+  const n = findIssues().total, el = $('#issueCnt');
+  el.hidden = !n; el.textContent = n;
+}
+function renderIssues(){
+  const body = $('#adminBody'); if(state.atab!=='semak') return;
+  const {dups, crosses, markahs, spell} = findIssues();
+  let h = '';
+  if(dups.length){
+    h += `<div class="sec-title">Kemungkinan pendua (${dups.length})</div><p class="hint">Guru yang sama, bidang dan jawatan yang sama dimasukkan lebih dari sekali. Abaikan jika memang dua jawatan berbeza (contoh: dua kelab).</p>`;
+    h += dups.map(g=>`<div class="issue"><h5>${esc(g[0].nama)}</h5><p>${g[0].bidang} · ${esc(g[0].jawatan)} · ${g.length} kali (${g.map(r=>r.markah).join(' + ')} markah)</p>
+      <button class="btn sm" data-act="fix-dup" data-id="${g[0].id}">Simpan satu sahaja</button></div>`).join('');
+    h += `<div class="frow" style="margin-bottom:20px"><button class="btn sm danger" data-act="fix-dup-all">Buang semua pendua</button></div>`;
+  }
+  if(crosses.length){
+    h += `<div class="sec-title">Jawatan sama, bidang berbeza (${crosses.length})</div><p class="hint">Mungkin tersilap pilih bidang.</p>`;
+    h += crosses.map(g=>`<div class="issue"><h5>${esc(g[0].nama)} · ${esc(g[0].jawatan)}</h5><ul>${g.map(r=>`<li>${r.bidang} (${r.markah}) <button class="btn sm" style="margin-left:6px" data-act="a-edit-go" data-id="${r.id}">Edit</button></li>`).join('')}</ul></div>`).join('');
+  }
+  if(markahs.length){
+    h += `<div class="sec-title">Jawatan sama, pemberat berbeza (${markahs.length})</div><p class="hint">Jawatan yang sama sepatutnya biasanya mempunyai pemberat yang sama.</p>`;
+    h += markahs.map(g=>{
+      const cnt = {}; g.forEach(r=>cnt[r.markah]=(cnt[r.markah]||0)+1);
+      return `<div class="issue"><h5>${esc(g[0].jawatan)}</h5><p>${Object.entries(cnt).map(([m,c])=>`${m} markah × ${c}`).join(' · ')}</p>
+        <div class="frow" style="margin-top:0">${Object.keys(cnt).map(m=>`<button class="btn sm" data-act="fix-mk" data-j="${esc(g[0].jawatan)}" data-m="${m}">Guna ${m} untuk semua</button>`).join('')}</div></div>`;
+    }).join('');
+  }
+  if(spell.length){
+    h += `<div class="sec-title">Ejaan tidak seragam (${spell.length})</div><div class="issue"><ul>${spell.slice(0,8).map(r=>`<li>${esc(r.jawatan)} → ${esc(normJawatan(r.jawatan))}</li>`).join('')}</ul><button class="btn sm" data-act="fix-spell">Seragamkan ejaan</button></div>`;
+  }
+  body.innerHTML = h || `<div class="okmsg">✓ Tiada isu ditemui. Data kelihatan kemas.</div>`;
+}
+
+/* ================= IMPORT / EKSPORT ================= */
+function splitLine(line){
+  const delim = line.includes('\t') ? '\t' : (line.includes(';') && !line.includes(',') ? ';' : ',');
+  const out=[]; let cur='', q=false;
+  for(let i=0;i<line.length;i++){
+    const c=line[i];
+    if(q){ if(c==='"'){ if(line[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+    else if(c==='"') q=true; else if(c===delim){ out.push(cur); cur=''; } else cur+=c;
+  }
+  out.push(cur); return out.map(s=>s.trim());
+}
+function parseImport(text){
+  const ok=[], bad=[];
+  text.split(/\r?\n/).forEach((line,i)=>{
+    if(!line.trim()) return;
+    const p = splitLine(line);
+    if(i===0 && /nama/i.test(p[0]) && isNaN(Number(p[3]))) return; // baris tajuk
+    if(p.length<4){ bad.push({n:i+1, line, why:'Kurang daripada 4 lajur'}); return; }
+    if(!normBidang(p[1])){ bad.push({n:i+1, line, why:`Bidang "${p[1]}" tidak dikenali`}); return; }
+    if(p[3]==='' || isNaN(Number(p[3]))){ bad.push({n:i+1, line, why:`Pemberat "${p[3]}" bukan nombor`}); return; }
+    const r = makeRec(p[0],p[1],p[2],p[3]);
+    if(!r){ bad.push({n:i+1, line, why:'Nama atau jawatan kosong'}); return; }
+    ok.push(r);
+  });
+  return {ok, bad};
+}
+function csvCell(v){ v = String(v); if(/^[=+\-@]/.test(v)) v = "'"+v; return /[",\n\r]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
+function download(name, content, type){
+  const blob = new Blob([content], {type}); const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+const stamp = () => new Date().toISOString().slice(0,10);
+
+/* ================= DIALOG, TOAST, MODAL ================= */
+function openModal(id){ $('#'+id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(id){ $('#'+id).classList.remove('open'); if(!document.querySelector('.modal.open')) document.body.style.overflow=''; }
+function ask({title, msg, ok='Teruskan', danger=false, typeWord=null}){
+  return new Promise(res=>{
+    $('#cTitle').textContent = title; $('#cMsg').textContent = msg;
+    const yes = $('#cYes'), no = $('#cNo'), tw = $('#cTypeWrap'), ti = $('#cType');
+    yes.textContent = ok; yes.className = 'btn ' + (danger ? 'danger' : 'gold');
+    tw.hidden = !typeWord; ti.value = '';
+    if(typeWord){ $('#cTypeLbl').textContent = `Taip ${typeWord} untuk mengesahkan`; }
+    const done = v => { closeModal('confirmModal'); yes.onclick = no.onclick = ti.onkeydown = null; res(v); };
+    yes.onclick = () => { if(typeWord && ti.value.trim().toUpperCase()!==typeWord){ ti.focus(); ti.style.borderColor='var(--danger)'; return; } done(true); };
+    no.onclick = () => done(false);
+    ti.onkeydown = e => { if(e.key==='Enter') yes.onclick(); };
+    ti.style.borderColor = '';
+    $('#confirmModal')._cancel = () => done(false);
+    openModal('confirmModal');
+    setTimeout(()=> (typeWord ? ti : no).focus(), 50);
+  });
+}
+function toast(msg, type='', action=null){
+  const el = document.createElement('div'); el.className = 'toast ' + type;
+  el.innerHTML = `<span>${esc(msg)}</span>`;
+  if(action){ const b = document.createElement('button'); b.textContent = action.label; b.onclick = () => { action.fn(); el.remove(); }; el.appendChild(b); }
+  $('#toasts').appendChild(el);
+  setTimeout(()=>el.remove(), action ? 7000 : 3200);
+}
+function updateLists(){
+  const names = [...new Set(state.data.map(r=>r.nama))].sort();
+  const jaw = [...new Set(state.data.map(r=>r.jawatan))].sort();
+  $('#dlNama').innerHTML = names.map(n=>`<option value="${esc(n)}">`).join('');
+  $('#dlJawatan').innerHTML = jaw.map(n=>`<option value="${esc(n)}">`).join('');
+}
+function suggestMarkah(jawatan){
+  const cnt = {}; state.data.filter(r=>r.jawatan.toLowerCase()===jawatan.trim().toLowerCase()).forEach(r=>cnt[r.markah]=(cnt[r.markah]||0)+1);
+  const best = Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+  return best ? best[0] : null;
+}
+
+/* ================= TINDAKAN ================= */
+function setAdmin(on){
+  state.admin = on;
+  try{ on ? sessionStorage.setItem(SESSION,'1') : sessionStorage.removeItem(SESSION); }catch(e){}
+  $('#loginBtn').hidden = on; $('#adminBox').hidden = !on;
+  if(state.drawer) renderDrawer();
+}
+function saveRecordFromForm({nama, bidang, jawatan, markah, editId, errEl}){
+  const rec = makeRec(nama, bidang, jawatan, markah);
+  if(!rec){ errEl.textContent = 'Sila isi nama, jawatan dan pemberat (nombor).'; return false; }
+  if(rec.markah < 0){ errEl.textContent = 'Pemberat tidak boleh negatif.'; return false; }
+  const clash = state.data.find(r => keyDup(r)===keyDup(rec) && r.id!==editId);
+  if(clash && !confirm('Rekod yang sama sudah wujud untuk guru ini. Tetap simpan?')) return false;
+  const before = state.data.map(r=>({...r}));
+  if(editId){ const i = state.data.findIndex(r=>r.id===editId); if(i>-1) state.data[i] = {...rec, id:editId}; }
+  else state.data.push(rec);
+  commit(editId ? 'Rekod dikemas kini' : 'Rekod ditambah', before);
+  return true;
+}
+async function deleteRecord(id){
+  const r = state.data.find(x=>x.id===id); if(!r) return;
+  const before = state.data.map(x=>({...x}));
+  state.data = state.data.filter(x=>x.id!==id);
+  if(state.dEditId===id) state.dEditId=null;
+  if(state.aEditId===id) state.aEditId=null;
+  commit(`"${r.jawatan}" dipadam`, before);
+}
+function fillAdminForm(r){
+  state.aEditId = r ? r.id : null;
+  $('#aNama').value = r ? r.nama : ''; $('#aBidang').value = r ? r.bidang : BIDANG[0];
+  $('#aJawatan').value = r ? r.jawatan : ''; $('#aMarkah').value = r ? r.markah : '';
+  $('#aFormTitle').textContent = r ? 'Kemas kini rekod' : 'Tambah rekod baharu';
+  $('#aSaveBtn').textContent = r ? 'Simpan perubahan' : '+ Tambah rekod';
+  $('#aErr').textContent = '';
+  renderAdminRecords();
+  if(r) $('#aJawatan').focus();
+}
+
+document.addEventListener('click', async e => {
+  const t = e.target;
+  const closeBtn = t.closest('[data-close]'); if(closeBtn){ closeModal(closeBtn.dataset.close); return; }
+  if(t.classList.contains('modal')){ if(t.id==='confirmModal') t._cancel && t._cancel(); else closeModal(t.id); return; }
+
+  const tabEl = t.closest('[data-tab]'); if(tabEl){ state.tab = tabEl.dataset.tab===state.tab && tabEl.classList.contains('brow') ? 'Semua' : tabEl.dataset.tab; renderAll(); return; }
+  const stEl = t.closest('[data-status]'); if(stEl){ state.status = state.status===stEl.dataset.status ? 'semua' : stEl.dataset.status; $('#statusSel').value = state.status; renderAll(); return; }
+  const atab = t.closest('[data-atab]'); if(atab){ state.atab = atab.dataset.atab; buildAdmin(); return; }
+
+  const act = t.closest('[data-act]');
+  if(!act){ const tr = t.closest('#tbody tr[data-nama]'); if(tr) openDrawer(tr.dataset.nama); return; }
+  const a = act.dataset.act, id = act.dataset.id;
+
+  switch(a){
+    case 'reset-filter': state.q=''; state.status='semua'; state.tab='Semua'; $('#q').value=''; $('#statusSel').value='semua'; renderAll(); break;
+
+    case 'd-edit': state.dEditId = id; renderDrawer(); $('#dJawatan').focus(); break;
+    case 'd-cancel': state.dEditId = null; renderDrawer(); break;
+    case 'd-del': deleteRecord(id); break;
+    case 'd-save': {
+      const ok = saveRecordFromForm({nama:state.drawer, bidang:$('#dBidang').value, jawatan:$('#dJawatan').value, markah:$('#dMarkah').value, editId:state.dEditId, errEl:$('#dErr')});
+      if(ok){ state.dEditId = null; renderDrawer(); }
+      break;
+    }
+    case 'd-rename': {
+      const old = state.drawer; const nn = prompt('Nama baharu untuk '+old, old);
+      if(!nn || normNama(nn)===old) break;
+      const before = state.data.map(r=>({...r}));
+      state.data.forEach(r=>{ if(r.nama===old) r.nama = normNama(nn); });
+      state.drawer = normNama(nn); commit('Nama guru dikemas kini', before); break;
+    }
+    case 'd-delall': {
+      const nama = state.drawer, n = state.data.filter(r=>r.nama===nama).length;
+      if(!await ask({title:'Padam guru ini?', msg:`Semua ${n} jawatan milik ${nama} akan dipadam.`, ok:'Padam', danger:true})) break;
+      const before = state.data.map(r=>({...r}));
+      state.data = state.data.filter(r=>r.nama!==nama); closeDrawer(); commit(`${nama} dipadam`, before); break;
+    }
+
+    case 'a-save': {
+      const ok = saveRecordFromForm({nama:$('#aNama').value, bidang:$('#aBidang').value, jawatan:$('#aJawatan').value, markah:$('#aMarkah').value, editId:state.aEditId, errEl:$('#aErr')});
+      if(ok){ const keepNama = state.aEditId ? '' : $('#aNama').value; fillAdminForm(null); $('#aNama').value = keepNama; $('#aJawatan').focus(); }
+      break;
+    }
+    case 'a-cancel': fillAdminForm(null); break;
+    case 'a-edit': fillAdminForm(state.data.find(r=>r.id===id)); break;
+    case 'a-edit-go': state.atab='rekod'; buildAdmin(); fillAdminForm(state.data.find(r=>r.id===id)); break;
+    case 'a-del': deleteRecord(id); break;
+
+    case 'fix-dup': {
+      const r = state.data.find(x=>x.id===id); const before = state.data.map(x=>({...x}));
+      state.data = state.data.filter(x => x.id===id || keyDup(x)!==keyDup(r)); commit('Pendua dibuang', before); break;
+    }
+    case 'fix-dup-all': {
+      if(!await ask({title:'Buang semua pendua?', msg:'Hanya satu rekod disimpan bagi setiap kumpulan pendua.', ok:'Buang', danger:true})) break;
+      backup('buang pendua'); const before = state.data.map(x=>({...x})); const seen = new Set();
+      state.data = state.data.filter(x=>{ const k=keyDup(x); if(seen.has(k)) return false; seen.add(k); return true; });
+      commit(`${before.length-state.data.length} pendua dibuang`, before); break;
+    }
+    case 'fix-mk': {
+      const j = act.dataset.j.toLowerCase(), m = Number(act.dataset.m); const before = state.data.map(x=>({...x}));
+      state.data.forEach(r=>{ if(r.jawatan.toLowerCase()===j) r.markah = m; }); commit(`Pemberat diseragamkan ke ${m}`, before); break;
+    }
+    case 'fix-spell': {
+      const before = state.data.map(x=>({...x})); state.data.forEach(r=> r.jawatan = normJawatan(r.jawatan)); commit('Ejaan diseragamkan', before); break;
+    }
+
+    case 'imp-check': {
+      const {ok, bad} = parseImport($('#impText').value);
+      const skip = $('#impSkip').checked, mode = document.querySelector('input[name=impMode]:checked').value;
+      const existing = new Set(mode==='tambah' ? state.data.map(keyDup) : []);
+      const fresh = skip ? ok.filter(r=>!existing.has(keyDup(r))) : ok;
+      state.importRows = {rows:fresh, mode};
+      $('#impPreview').innerHTML = `<b>${fresh.length}</b> rekod sedia untuk diimport${ok.length!==fresh.length?` (${ok.length-fresh.length} sudah wujud, dilangkau)`:''}.`
+        + (bad.length ? `<div class="bad" style="margin-top:6px"><b>${bad.length} baris ditolak:</b><ul>${bad.slice(0,10).map(b=>`<li>Baris ${b.n}: ${esc(b.why)}</li>`).join('')}${bad.length>10?`<li>dan ${bad.length-10} lagi</li>`:''}</ul></div>` : '');
+      $('#impGo').hidden = !fresh.length; break;
+    }
+    case 'imp-go': {
+      const ir = state.importRows; if(!ir || !ir.rows.length) break;
+      if(ir.mode==='ganti' && !await ask({title:'Ganti semua data?', msg:`${state.data.length} rekod sedia ada akan diganti dengan ${ir.rows.length} rekod baharu. Sandaran automatik dibuat.`, ok:'Ganti', danger:true})) break;
+      backup('import'); const before = state.data.map(x=>({...x}));
+      state.data = ir.mode==='ganti' ? ir.rows : state.data.concat(ir.rows);
+      state.importRows = null; $('#impText').value=''; $('#impPreview').innerHTML=''; $('#impGo').hidden = true;
+      commit(`${ir.rows.length} rekod diimport`, before); break;
+    }
+    case 'exp-csv': download(`agihan-tugas-rekod-${stamp()}.csv`, '﻿'+[['Nama','Bidang','Jawatan','Pemberat'],...state.data.map(r=>[r.nama,r.bidang,r.jawatan,r.markah])].map(r=>r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8'); break;
+    case 'exp-sum': {
+      const {rows} = rankAndStatus(teachers(),'total'); rows.sort((a,b)=>a.rank-b.rank);
+      download(`agihan-tugas-ringkasan-${stamp()}.csv`, '﻿'+[['Kedudukan','Nama',...BIDANG,'Bil Jawatan','Jumlah','Status'],...rows.map(r=>[r.rank,r.nama,...BIDANG.map(b=>r[b]),r.count,r.total,STATUS_LBL[r.status]])].map(r=>r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8'); break;
+    }
+    case 'exp-json': download(`agihan-tugas-sandaran-${stamp()}.json`, JSON.stringify({v:2, exportedAt:new Date().toISOString(), data:state.data}, null, 1), 'application/json'); break;
+
+    case 'pw-save': {
+      const err = $('#pErr'), cur = ls.get(CRED) || DEFAULT_CRED;
+      const u = $('#pUser').value.trim(), p1 = $('#pNew').value, p2 = $('#pNew2').value;
+      const curUser = ls.get(CRED+'_u') || 'admin';
+      if(hash(curUser+':'+$('#pOld').value)!==cur){ err.textContent = 'Kata laluan semasa salah.'; break; }
+      if(!u){ err.textContent = 'Nama pengguna diperlukan.'; break; }
+      if(p1.length < 6){ err.textContent = 'Kata laluan baharu sekurang-kurangnya 6 aksara.'; break; }
+      if(p1 !== p2){ err.textContent = 'Kata laluan baharu tidak sepadan.'; break; }
+      ls.set(CRED, hash(u+':'+p1)); ls.set(CRED+'_u', u);
+      err.textContent=''; ['pOld','pNew','pNew2'].forEach(i=>$('#'+i).value=''); toast('Kata laluan dikemas kini'); break;
+    }
+    case 'dz-restore': {
+      let b; try{ b = JSON.parse(ls.get(BACKUP)); }catch(e){}
+      if(!b || !Array.isArray(b.data)){ toast('Sandaran tidak sah','err'); break; }
+      if(!await ask({title:'Pulihkan sandaran?', msg:`Data semasa (${state.data.length} rekod) akan diganti dengan sandaran (${b.data.length} rekod).`, ok:'Pulihkan'})) break;
+      const before = state.data.map(x=>({...x})); state.data = b.data; commit('Sandaran dipulihkan', before); break;
+    }
+    case 'dz-reset': {
+      if(!await ask({title:'Set semula ke data asal?', msg:`Semua perubahan akan hilang dan diganti dengan ${SEED.length} rekod asal. Sandaran automatik dibuat.`, ok:'Set semula', danger:true})) break;
+      backup('set semula'); const before = state.data.map(x=>({...x}));
+      state.data = SEED.map(r=>makeRec(...r)).filter(Boolean); commit('Data asal dipulihkan', before); break;
+    }
+    case 'dz-erase': {
+      if(!await ask({title:'Padam semua data?', msg:`Semua ${state.data.length} rekod akan dipadam. Sandaran automatik dibuat dan boleh dipulihkan dari tab Tetapan.`, ok:'Padam semua', danger:true, typeWord:'PADAM'})) break;
+      backup('padam semua'); const before = state.data.map(x=>({...x})); state.data = []; closeDrawer(); commit('Semua data dipadam', before); break;
+    }
+  }
+});
+
+document.addEventListener('input', e => {
+  const id = e.target.id;
+  if(id==='q'){ state.q = e.target.value; renderTable(view()); }
+  else if(id==='aSearch'){ state.aq = e.target.value; renderAdminRecords(); }
+  else if(id==='aJawatan' || id==='dJawatan'){
+    const mEl = $(id==='aJawatan' ? '#aMarkah' : '#dMarkah'); const s = suggestMarkah(e.target.value);
+    if(s!==null && (mEl.value==='' || mEl.dataset.auto==='1')){ mEl.value = s; mEl.dataset.auto='1'; }
+  }
+  else if(id==='aMarkah' || id==='dMarkah'){ e.target.dataset.auto=''; }
+});
+document.addEventListener('change', async e => {
+  const id = e.target.id;
+  if(id==='statusSel'){ state.status = e.target.value; renderAll(); }
+  else if(id==='sortSel'){ state.sort = e.target.value; renderTable(view()); }
+  else if(id==='impFile'){
+    const f = e.target.files[0]; if(!f) return;
+    $('#impText').value = await f.text(); toast(`Fail "${f.name}" dimuatkan. Klik Semak data.`); e.target.value='';
+  }
+  else if(id==='restoreFile'){
+    const f = e.target.files[0]; if(!f) return; e.target.value='';
+    let obj; try{ obj = JSON.parse(await f.text()); }catch(err){ toast('Fail JSON tidak sah','err'); return; }
+    const rows = (obj && Array.isArray(obj.data) ? obj.data : []).map(r=>r && makeRec(r.nama, r.bidang, r.jawatan, r.markah)).filter(Boolean);
+    if(!rows.length){ toast('Tiada rekod sah dalam fail','err'); return; }
+    if(!await ask({title:'Pulihkan dari fail?', msg:`Data semasa (${state.data.length} rekod) akan diganti dengan ${rows.length} rekod dari "${f.name}".`, ok:'Pulihkan', danger:true})) return;
+    backup('pulih fail'); const before = state.data.map(x=>({...x})); state.data = rows; commit(`${rows.length} rekod dipulihkan`, before);
+  }
+});
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape'){
+    const cm = $('#confirmModal'); if(cm.classList.contains('open')){ cm._cancel && cm._cancel(); return; }
+    const open = [...document.querySelectorAll('.modal.open')].pop(); if(open){ closeModal(open.id); return; }
+    if(state.drawer) closeDrawer(); return;
+  }
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if(e.key==='/' && !typing && !document.querySelector('.modal.open')){ e.preventDefault(); $('#q').focus(); }
+  if(e.key==='Enter' && !typing){
+    const tr = document.activeElement.closest && document.activeElement.closest('#tbody tr[data-nama]'); if(tr) openDrawer(tr.dataset.nama);
+    const br = document.activeElement.closest && document.activeElement.closest('.brow'); if(br) br.click();
+  }
+  if(e.key==='Enter' && typing && (document.activeElement.id==='dJawatan' || document.activeElement.id==='dMarkah')) document.querySelector('[data-act="d-save"]').click();
+  if(e.key==='Enter' && typing && ['aNama','aJawatan','aMarkah'].includes(document.activeElement.id)) document.querySelector('[data-act="a-save"]').click();
+});
+
+/* Login */
+$('#loginBtn').onclick = () => { $('#lUser').value=''; $('#lPass').value=''; $('#lErr').textContent=''; openModal('loginModal'); setTimeout(()=>$('#lUser').focus(),50); };
+$('#pwToggle').onclick = () => { const p = $('#lPass'); p.type = p.type==='password' ? 'text' : 'password'; $('#pwToggle').textContent = p.type==='password' ? 'Papar' : 'Sorok'; };
+$('#loginForm').onsubmit = e => {
+  e.preventDefault();
+  const cred = ls.get(CRED) || DEFAULT_CRED;
+  if(hash($('#lUser').value.trim()+':'+$('#lPass').value)===cred){ closeModal('loginModal'); setAdmin(true); toast('Log masuk berjaya'); }
+  else { $('#lErr').textContent = 'Nama pengguna atau kata laluan salah.'; $('#lPass').select(); }
+};
+$('#logoutBtn').onclick = () => { setAdmin(false); closeModal('adminModal'); toast('Anda telah log keluar'); };
+$('#manageBtn').onclick = () => openAdmin();
+$('#dClose').onclick = closeDrawer;
+$('#scrim').onclick = closeDrawer;
+$('#printBtn').onclick = () => window.print();
+$('#themeBtn').onclick = () => {
+  const next = document.documentElement.dataset.theme==='dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next; ls.set(THEME, next);
+};
+
+/* Jam */
+function tick(){ $('#clock').textContent = new Date().toLocaleString('ms-MY',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }
+
+/* ================= MULA ================= */
+document.documentElement.dataset.theme = ls.get(THEME) || 'dark';
+load();
+try{ if(sessionStorage.getItem(SESSION)==='1') setAdmin(true); }catch(e){}
+tick(); setInterval(tick, 15000);
+renderAll();
+</script>
+</body>
+</html>
