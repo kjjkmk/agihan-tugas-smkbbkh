@@ -18,6 +18,6 @@ Dashboard agihan tugas dan pemberat jawatan guru SMK Bandar Bukit Kayu Hitam.
 ## Nota
 - Satu fail HTML sahaja (`index.html`), tiada pelayan diperlukan.
 - Data disimpan dalam `localStorage` pelayar setiap pengguna — tidak dikongsi antara peranti. Guna Eksport/Pulih JSON untuk pindah data.
-- Log masuk admin lalai: `admin` / `admin123`. Tukar di tab **Tetapan** selepas log masuk. Ini halangan asas sahaja, bukan keselamatan sebenar.
+- Log masuk admin: hubungi pentadbir sistem. Kata laluan boleh ditukar di tab **Tetapan**. Ini halangan asas sahaja, bukan keselamatan sebenar.
 
 BUKSES Moving Forward © 2027. All rights reserved
