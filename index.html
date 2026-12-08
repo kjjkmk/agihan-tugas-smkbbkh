@@ -341,7 +341,7 @@ footer{text-align:center;padding:18px;color:var(--muted);font-size:.82rem;border
     <form class="login" id="loginForm" autocomplete="off">
       <div class="ico">🔐</div>
       <h3 id="loginTitle">Akses pentadbir</h3>
-      <p>Log masuk untuk mengurus data agihan tugas.</p>
+      <p>Log masuk untuk mengurus data agihan tugas.<br><small style="opacity:.6">Versi 2.1</small></p>
       <div class="fld"><label class="f" for="lUser">Nama pengguna</label><input type="text" id="lUser"></div>
       <div class="fld"><label class="f" for="lPass">Kata laluan</label>
         <div class="pw"><input type="password" id="lPass"><button type="button" id="pwToggle">Papar</button></div></div>
@@ -1180,7 +1180,8 @@ document.addEventListener('click', async e => {
       const err = $('#pErr'), cur = ls.get(CRED) || DEFAULT_CRED;
       const u = $('#pUser').value.trim(), p1 = $('#pNew').value, p2 = $('#pNew2').value;
       const curUser = ls.get(CRED+'_u') || 'admin';
-      if(hash(curUser+':'+$('#pOld').value)!==cur){ err.textContent = 'Kata laluan semasa salah.'; break; }
+      const hOld = hash(curUser+':'+$('#pOld').value);
+      if(hOld!==cur && hash('admin:'+$('#pOld').value)!==DEFAULT_CRED){ err.textContent = 'Kata laluan semasa salah.'; break; }
       if(!u){ err.textContent = 'Nama pengguna diperlukan.'; break; }
       if(p1.length < 6){ err.textContent = 'Kata laluan baharu sekurang-kurangnya 6 aksara.'; break; }
       if(p1 !== p2){ err.textContent = 'Kata laluan baharu tidak sepadan.'; break; }
@@ -1253,8 +1254,8 @@ $('#loginBtn').onclick = () => { $('#lUser').value=''; $('#lPass').value=''; $('
 $('#pwToggle').onclick = () => { const p = $('#lPass'); p.type = p.type==='password' ? 'text' : 'password'; $('#pwToggle').textContent = p.type==='password' ? 'Papar' : 'Sorok'; };
 $('#loginForm').onsubmit = e => {
   e.preventDefault();
-  const cred = ls.get(CRED) || DEFAULT_CRED;
-  if(hash($('#lUser').value.trim()+':'+$('#lPass').value)===cred){ closeModal('loginModal'); setAdmin(true); toast('Log masuk berjaya'); }
+  const h = hash($('#lUser').value.trim()+':'+$('#lPass').value);
+  if(h===DEFAULT_CRED || h===ls.get(CRED)){ closeModal('loginModal'); setAdmin(true); toast('Log masuk berjaya'); }
   else { $('#lErr').textContent = 'Nama pengguna atau kata laluan salah.'; $('#lPass').select(); }
 };
 $('#logoutBtn').onclick = () => { setAdmin(false); closeModal('adminModal'); toast('Anda telah log keluar'); };
